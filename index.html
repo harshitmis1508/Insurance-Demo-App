@@ -3,16 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World</title>
+  <title>Sign in | Insurance Demo</title>
   <link rel="stylesheet" href="style.css">
-  <!-- "defer" runs the script after the page has been parsed -->
   <script src="script.js" defer></script>
 </head>
 <body>
   <main class="card">
-    <h1>Hello World</h1>
-    <p id="welcome">Welcome! This is my first web application.</p>
-    <button id="greet-button" type="button">Say hello</button>
+    <p class="brand">Insurance Demo</p>
+    <h1>Sign in</h1>
+    <p class="intro">View your policies and claims.</p>
+
+    <!-- method="post" keeps the password out of the page address -->
+    <form id="login-form" method="post" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" aria-describedby="email-error">
+      <p id="email-error" class="error"></p>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-error">
+      <p id="password-error" class="error"></p>
+
+      <label class="checkbox">
+        <input id="show-password" type="checkbox">
+        Show password
+      </label>
+
+      <button type="submit">Sign in</button>
+      <p id="form-status" class="status" role="status"></p>
+    </form>
   </main>
 </body>
 </html>

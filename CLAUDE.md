@@ -4,22 +4,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-A beginner-friendly Hello World page in plain HTML, CSS and JavaScript. There are no dependencies, build step, linter or tests. Keep the code simple and readable for someone learning.
+A login page for an insurance demo website in plain HTML, CSS and JavaScript. There are no dependencies, build step, linter or tests. Keep it simple.
 
 ## Running
 
-Open `index.html` directly in a browser. From PowerShell in the project root:
+From PowerShell in the project root (no server needed):
 
 ```powershell
 Invoke-Item index.html
 ```
 
-No server is needed. Refresh the browser to see changes.
-
 ## Architecture
 
 `index.html` is the entry point and loads `style.css` and `script.js` by relative path.
 
-- `script.js` finds elements by `id` (`welcome`, `greet-button`), so renaming an `id` in `index.html` requires the same change in `script.js`.
-- `script.js` is loaded with `defer`, which is why it can query elements without waiting for `DOMContentLoaded`.
-- `script.js` is a classic script, not an ES module. Browsers block `type="module"` scripts on `file://` pages, so switching to `import`/`export` would mean running a local server.
+- There is no backend. A valid submit only shows a message; the `TODO` in `script.js` marks where the server request belongs. Never check credentials in browser code.
+- The form uses `novalidate`, so `script.js` does all validation and shows its own messages.
+- `setError` finds a field's error element by the naming rule `<input id>-error`. New fields need a matching element, referenced by the input's `aria-describedby`.
+- `method="post"` on the form keeps the password out of the URL if JavaScript fails to load.
+- `script.js` is a classic script because browsers block ES modules on `file://` pages.
