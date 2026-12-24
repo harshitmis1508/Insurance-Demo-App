@@ -1,4 +1,8 @@
-# How to run
+# Hello World
+
+A beginner-friendly web page that shows a welcome message. Click the "Say hello" button to change the message.
+
+## How to run
 
 This project uses plain HTML, CSS and JavaScript. No additional libraries or installations are required.
 
